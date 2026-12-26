@@ -24,11 +24,15 @@ test('user-facing names are Shopfloor while legacy tool names and state file sta
   const patch = await readFile(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
   assert.ok(patch.includes('- id: shopfloor'))
   assert.ok(patch.includes("name: '@mraibo/dsh-shopfloor'"))
-  assert.ok(patch.includes('providerName: @mraibo/dsh-shopfloor'))
+  assert.ok(patch.includes("providerName: '@mraibo/dsh-shopfloor'"))
   assert.ok(patch.includes('id: shopfloor-auditor'))
   assert.ok(patch.includes("name: '@mraibo/dsh-shopfloor/auditor'"))
   assert.doesNotMatch(patch, /requirement-guardian/)
+  assert.doesNotMatch(patch, /^\s*[A-Za-z0-9_-]+:\s*@/m, 'YAML scalars starting with @ must be quoted')
 
   const index = await readFile(new URL('./index.js', import.meta.url), 'utf8')
   assert.ok(index.includes("export const name = '@mraibo/dsh-shopfloor'"))
+
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
+  assert.doesNotMatch(readme, /^\s*name:\s*@/m, 'README YAML examples must quote @mraibo/dsh-shopfloor')
 })

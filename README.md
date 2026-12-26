@@ -1,4 +1,4 @@
-[![CI](https://github.com/mrAibo/Schopfloor_DSH/actions/workflows/ci.yml/badge.svg)](https://github.com/mrAibo/Schopfloor_DSH/actions/workflows/ci.yml)
+[![CI](https://github.com/mrAibo/Shopfloor_DSH/actions/workflows/ci.yml/badge.svg)](https://github.com/mrAibo/Shopfloor_DSH/actions/workflows/ci.yml)
 
 # Shopfloor
 
@@ -51,16 +51,16 @@ dsh --profile web
 Manually, from a local checkout:
 
 ```bash
-git clone https://github.com/mrAibo/Schopfloor_DSH
-cd Schopfloor_DSH
+git clone https://github.com/mrAibo/Shopfloor_DSH
+cd Shopfloor_DSH
 npm install
 npm run build
-dsh plugin --profile web add /absolute/path/to/Schopfloor_DSH
+dsh plugin --profile web add /absolute/path/to/Shopfloor_DSH
 ```
 
 Use a throw-away profile name instead of `web` to try it without touching your own profile. `dsh plugin` writes the package into the profile and adds the plugin to the profile's bundles; a profile created that way starts with the `@deepseek-ai/dsh-base` bundle only, so add `@deepseek-ai/dsh-web-app` to `dsh.profile.bundles` in its `package.json` (replace `@deepseek-ai/dsh-base` with it or add it alongside) before starting the profile — the plugin needs the web UI. In DSH Desktop the profile is `desktop`; profile changes apply after restarting DSH Desktop. See [Verification status](#verification-status) and `docs/install-check.md` for what was and was not verified.
 
-The npm package is `@mraibo/dsh-shopfloor`, the sidebar tab is **Shopfloor**, and the bundled Skill is `shopfloor`. The project was renamed from **Schopfloor** in 0.4.0; the old npm package `dsh-schopfloor` stays at 0.3.0. The GitHub repository is still `mrAibo/Schopfloor_DSH` (renaming the repository is a separate step), so clone directories and catalog filenames keep that spelling. The `guardian_*` tool names and the `.dsh/guardian-state.json` file name are intentionally kept for compatibility with existing sessions and instructions.
+The npm package is `@mraibo/dsh-shopfloor`, the sidebar tab is **Shopfloor**, and the bundled Skill is `shopfloor`. The project was renamed from **Schopfloor** in 0.4.0; the old npm package `dsh-schopfloor` stays at 0.3.0. The GitHub repository is `mrAibo/Shopfloor_DSH`, so clone directories and catalog filenames use the Shopfloor spelling. The `guardian_*` tool names and the `.dsh/guardian-state.json` file name are intentionally kept for compatibility with existing sessions and instructions.
 
 ## Usage
 
@@ -99,7 +99,7 @@ Task subagents and the acceptance auditor use the DSH default model unless you c
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     models:
       task:
@@ -143,7 +143,7 @@ The optional top-level `budget` block is advisory only. `mode` may only be `advi
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     budget:
       mode: advisory
@@ -170,7 +170,7 @@ No parallel fallback activations are started for a task: candidates are tried st
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     limits:
       maxTaskDepth: 1
@@ -188,7 +188,7 @@ Every HTTP route is registered with `auth: 'required'`, so the DSH web server re
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     http:
       trustedHosts:
@@ -200,7 +200,7 @@ The SSE stream is limited to 8 concurrent connections per DSH session by default
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     http:
       maxConnectionsPerSession: 4
@@ -224,11 +224,11 @@ dsh --profile web
 Or build a local checkout and add it to a profile:
 
 ```bash
-git clone https://github.com/mrAibo/Schopfloor_DSH
-cd Schopfloor_DSH
+git clone https://github.com/mrAibo/Shopfloor_DSH
+cd Shopfloor_DSH
 npm install
 npm run build
-dsh plugin --profile web add /absolute/path/to/Schopfloor_DSH
+dsh plugin --profile web add /absolute/path/to/Shopfloor_DSH
 dsh --profile web
 ```
 
@@ -527,7 +527,7 @@ All settings belong under the plugin's `config:` block in the profile's `cordis.
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     models:
       task:
@@ -552,7 +552,7 @@ All settings belong under the plugin's `config:` block in the profile's `cordis.
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     limits:
       maxTaskDepth: 1
@@ -571,7 +571,7 @@ All settings belong under the plugin's `config:` block in the profile's `cordis.
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     http:
       trustedHosts:
@@ -588,7 +588,7 @@ All settings belong under the plugin's `config:` block in the profile's `cordis.
 
 ```yaml
 - id: shopfloor
-  name: @mraibo/dsh-shopfloor
+  name: '@mraibo/dsh-shopfloor'
   config:
     budget:
       mode: advisory
@@ -619,7 +619,7 @@ The bounded task-dependency DAG (task `blockedBy`/dependencies, graph validation
 
 For the maintainer. Order matters:
 
-1. GitHub: push to `mrAibo/Schopfloor_DSH` and add the topic `dsh-plugin` (catalogs may pick it up automatically).
+1. GitHub: push to `mrAibo/Shopfloor_DSH` and add the topic `dsh-plugin` (catalogs may pick it up automatically).
 2. npm: `npm login`, then `npm publish --access public` (`prepublishOnly` builds).
 3. Catalog: open a PR to `awesome-dsh-plugin` (see below).
 
@@ -629,7 +629,7 @@ The `.github/workflows/release.yml` workflow can do steps 2–3 automatically. A
 
 Для мейнтейнера. Порядок важен:
 
-1. GitHub: запушить в `mrAibo/Schopfloor_DSH` и добавить topic `dsh-plugin` (каталоги могут подхватить его автоматически).
+1. GitHub: запушить в `mrAibo/Shopfloor_DSH` и добавить topic `dsh-plugin` (каталоги могут подхватить его автоматически).
 2. npm: `npm login`, затем `npm publish --access public` (`prepublishOnly` соберёт код).
 3. Каталог: открыть PR в `awesome-dsh-plugin` (шаги ниже).
 
@@ -640,7 +640,7 @@ The `.github/workflows/release.yml` workflow can do steps 2–3 automatically. A
 To get into `awesome-dsh-plugin/awesome-dsh-plugin`:
 
 1. Fork `awesome-dsh-plugin/awesome-dsh-plugin` on GitHub.
-2. Copy `awesome-dsh-plugin-entry.yml` from this repository to `data/plugins/mrAibo__Schopfloor_DSH.yml` in the fork (check the field names against the catalog's contributing guide).
+2. Copy `awesome-dsh-plugin-entry.yml` from this repository to `data/plugins/mrAibo__Shopfloor_DSH.yml` in the fork (check the field names against the catalog's contributing guide).
 3. Commit and open a pull request to the upstream repository.
 
 ## References
