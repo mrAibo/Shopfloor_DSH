@@ -44,6 +44,14 @@ The installed profile keeps `@mraibo/dsh-shopfloor` `0.4.0` in generation `mraib
 - After restarting DSH Desktop, the startup log had no Skill/plugin errors for Shopfloor, and the user confirmed that the `shopfloor` card appeared in Skill Shelf.
 - `npm view @mraibo/dsh-shopfloor dist-tags.latest` reports `0.4.1`; republishing 0.4.1 is not needed.
 
-## Note: two Skills named `shopfloor`
+## Resolution: two Skills named `shopfloor`
 
-The plugin ships `skills/shopfloor/SKILL.md`, but a user-level Skill named `shopfloor` also exists at `C:\Users\crown\.agents\skills\shopfloor\SKILL.md` (v2.8.0). DSH's `SkillRegistry` assigns `user-agents` rank 500 and `bundled` rank 600; with equal names the lower rank wins and the bundled Skill is discarded. As a result `/shopfloor` runs the user-level Skill, not the plugin's bundled guardian Skill. To have `/shopfloor` invoke the bundled Skill, one of the two Skills has to be renamed (or the user-level one disabled); the plugin does not override the registry priority.
+The plugin ships `skills/shopfloor/SKILL.md`, and a user-level builder Skill was also installed as `shopfloor` at `C:\Users\crown\.agents\skills\shopfloor\SKILL.md` (v2.8.0). DSH's `SkillRegistry` assigns `user-agents` rank 500 and `bundled` rank 600; with equal names the lower rank wins and the bundled Skill is discarded. As a result `/shopfloor` ran the user-level builder Skill, not the plugin's bundled guardian Skill; the plugin does not override the registry priority.
+
+To give `/shopfloor` to the plugin without disabling the builder, the user-level Skill was renamed to `shopfloor-app`:
+
+- the directory `C:\Users\crown\.agents\skills\shopfloor` was renamed to `shopfloor-app`;
+- `SKILL.md` frontmatter `name` changed from `shopfloor` to `shopfloor-app`, and its description and instructions now point to `/shopfloor-app`;
+- standalone `/shopfloor` command references under `phases/`, `short/`, and `tools/ap.py` were updated to `/shopfloor-app`; `.shopfloor/` project paths and `docs/shopfloor/` links were left unchanged.
+
+After the rename, `skill("shopfloor")` resolves to the bundled Skill at `...\@mraibo\dsh-shopfloor\skills\shopfloor\SKILL.md`, so `/shopfloor` invokes the plugin's guardian Skill. The builder Skill remains available as `/shopfloor-app` (it has `disable-model-invocation: true`, so it is user-invoked only).
