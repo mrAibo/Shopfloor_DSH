@@ -62,8 +62,8 @@ test('awesome-dsh-plugin-entry.yml follows the upstream catalog schema', async (
   }
   assert.deepEqual([...top.keys()].sort(), ['category', 'description', 'name', 'url'])
 
-  assert.equal(unquoteScalar(top.get('url')!, 'url'), 'https://github.com/mrAibo/Schopfloor_DSH')
-  assert.equal(unquoteScalar(top.get('name')!, 'name'), 'mrAibo/Schopfloor_DSH')
+  assert.equal(unquoteScalar(top.get('url')!, 'url'), 'https://github.com/mrAibo/Shopfloor_DSH')
+  assert.equal(unquoteScalar(top.get('name')!, 'name'), 'mrAibo/Shopfloor_DSH')
   assert.equal(unquoteScalar(top.get('category')!, 'category'), 'workflow')
 
   for (const key of description.keys()) {

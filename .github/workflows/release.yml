@@ -57,24 +57,24 @@ jobs:
             echo "::error::CATALOG_TOKEN secret is not configured; cannot open the catalog PR."
             exit 1
           fi
-          branch="schopfloor-entry-${GITHUB_RUN_ID}"
+          branch="shopfloor-entry-${GITHUB_RUN_ID}"
           git clone --depth 1 "https://x-access-token:${CATALOG_TOKEN}@github.com/${CATALOG_FORK}.git" catalog
           cd catalog
           git remote add upstream "https://github.com/${CATALOG_REPO}.git" 2>/dev/null || true
           git fetch --depth 1 upstream "${CATALOG_BASE}"
           git checkout -B "${branch}" FETCH_HEAD
           mkdir -p data/plugins
-          cp "${GITHUB_WORKSPACE}/awesome-dsh-plugin-entry.yml" data/plugins/mrAibo__Schopfloor_DSH.yml
-          if git diff --quiet -- data/plugins/mrAibo__Schopfloor_DSH.yml; then
+          cp "${GITHUB_WORKSPACE}/awesome-dsh-plugin-entry.yml" data/plugins/mrAibo__Shopfloor_DSH.yml
+          if git diff --quiet -- data/plugins/mrAibo__Shopfloor_DSH.yml; then
             echo "Catalog entry is already up to date; nothing to do."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/plugins/mrAibo__Schopfloor_DSH.yml
-          git commit -m "Update mrAibo/Schopfloor_DSH catalog entry"
+          git add data/plugins/mrAibo__Shopfloor_DSH.yml
+          git commit -m "Update mrAibo/Shopfloor_DSH catalog entry"
           git push "https://x-access-token:${CATALOG_TOKEN}@github.com/${CATALOG_FORK}.git" "HEAD:${branch}"
           fork_owner="${CATALOG_FORK%%/*}"
           gh pr create --repo "${CATALOG_REPO}" --base "${CATALOG_BASE}" --head "${fork_owner}:${branch}" \
-            --title "Update mrAibo/Schopfloor_DSH" \
+            --title "Update mrAibo/Shopfloor_DSH" \
             --body "Automated catalog entry update from ${GITHUB_REPOSITORY} ${GITHUB_REF_NAME}."

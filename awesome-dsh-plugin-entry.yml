@@ -1,5 +1,5 @@
-url: https://github.com/mrAibo/Schopfloor_DSH
-name: mrAibo/Schopfloor_DSH
+url: https://github.com/mrAibo/Shopfloor_DSH
+name: mrAibo/Shopfloor_DSH
 category: workflow
 description:
   en: Tracks requirements in a numbered manifest, runs tasks in isolated subagents, verifies them with a fresh blind acceptance reviewer and shows them in a compact sidebar tab.
